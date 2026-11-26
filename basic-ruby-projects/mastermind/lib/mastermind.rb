@@ -62,8 +62,7 @@ class Mastermind
   def mastermind_game_loop #where computer guesses code and you tell it what to do
     turn_num = 1;
     while (turn_num <= 12) do
-      
-      guess = @guessor.guess_num() #TODO computer spits out random number
+      guess = @guessor.guess_num() 
       puts "Turn #{turn_num}/12  Guess: #{guess}"
       puts "Please give feedback for how many red/white nums (Ex: 2R1W). If the code is right, say BINGO!"
       feedback = gets.chomp #user gives feedback, like 0R1W or BINGO for correct guess
