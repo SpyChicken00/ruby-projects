@@ -18,65 +18,33 @@ class CodeCreator < Player
     
   end
 
+  #WIP - Currently guesses randomly until possible outcomes are gone (takes 8-10 turns), 
+  # come up with way to make it more efficient or use better guessing algorithm -
+  # separate guessing class with static method? 
   def consider(guess, feedback)
-    # red = feedback.chars[0]
-    # white = feedback.chars[2]
-    puts @remaining_codes.length
     #TODO find way to remove ALL numbers that include guess_digits
     if (feedback.downcase == "0r0w")
       guess_digits = guess.chars.uniq
       @remaining_codes.each do |code_string|
         guess_digits.each do |guess_digit|
-          p code_string
+          #p code_string
           if code_string.include?(guess_digit)
             @remaining_codes.delete(code_string) 
-            p "remove #{code_string}"
+            #p "remove #{code_string}"
+            next
           end
         end
       end
-        #for each number in guess 1 1 1 1 / 1 2 3 4
-          #check all nums in remaining, remove from remaining if contains that num
-        # p guess.chars.uniq
-        # guess.chars.uniq.each do |guess_digit|
-        #   if code_string.include?(guess_digit)
-        #     @remaining_codes.delete(code_string) 
-        #     p "remove #{code_string}"
-        #     p @remaining_codes.include?(code_string)
-        #     next
-        #   end
-        # end
-          
-          
-          #if code_string includes guess_digit, remove the string and continue loop
     end
     @remaining_codes.each do |code_string|
       code = SecretCode.new(code_string)
-      # p code
-      # puts guess
-      # puts feedback.downcase
-      # puts code.feedback(guess).downcase
-      #if feedback is 0r0w remove guesses that contain those numbers
-      
-      ##remove impossible guesses
-      
-
-      ##TODO change guess if know number appeared before
-
-      #run guess against code and get feedback string
-      #if feedback string does not match remove from remaining
       unless (feedback.downcase == code.feedback(guess).downcase)
         @remaining_codes.delete(code_string)
-        #current code is just deleting half of the arrays every time
       end
     end
-    puts @remaining_codes.length
+    #DEBUG
+    p @remaining_codes.length
     p @remaining_codes
-
-    puts @remaining_codes.include?("1111")
-    #run through all remaining codes and determine secret_code feedback for each one
-    #if the feedback is different than the current, remove it from the list
-    #
-    #DOESNT PROPERLY GUESS CODE, LETS GO WITH A FOLLOW RULES APPROACH TOMORROW
   end
 
   def feedback(guess)
@@ -93,12 +61,12 @@ class CodeCreator < Player
     @code_str = @secret_code.code
     @remaining_codes = @all_codes.clone
   end
+
   private
 
   def gen_all_combinations
     allCodes = []
-    [1, 2, 3, 4, 5, 6].repeated_permutation(4) {|arr| allCodes.push(arr.join(""))} #doesnt include duplicates
-    # puts allCodes.include?("1111")
+    [1, 2, 3, 4, 5, 6].repeated_permutation(4) {|arr| allCodes.push(arr.join(""))}
     allCodes
   end
   

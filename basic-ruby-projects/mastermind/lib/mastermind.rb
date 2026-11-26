@@ -29,8 +29,15 @@ class Mastermind
 
   def swap
     @creator, @guessor = @guessor, @creator
-    puts "Swapped roles"
     @swapped = @swapped ? false : true
+    puts "Swapped roles"
+  end
+
+  def get_guess
+    puts "Please guess a 4-digit code with numbers 1-6"
+    guess = gets.chomp
+    exit if (guess == "q")
+    guess
   end
 
   def guess_game_loop 
@@ -38,12 +45,10 @@ class Mastermind
     turn_num = 1
     
     while (turn_num <= 12) do
-      puts "Please guess a 4-digit code with numbers 1-6"
-      guess = gets.chomp
-      exit if (guess == "q")
+      guess = get_guess
       if @creator.code_match?(guess) 
         guessor_win
-        @creator.reset
+        @creator.reset 
         return
       end
       puts "Turn #{turn_num}/12  Guess: #{guess} Feedback: #{@creator.feedback(guess)}"
