@@ -1,12 +1,6 @@
-#require_relative "google-10000-english.txt"
-
 class HangmanWord
-  def initialize
-    #load and read in dictionary, choose random word and create new word object 
-    #@dictionary = dictionaryfilereadin
-    #create hangman word ->
-    @secret_word = "great" #TODO replace great w/ random selected word  #[g, r, e, a, t]
-    #@secret_word = choose_word(5, 12)
+  def initialize(min = 5, max = 12)
+    @secret_word = choose_word(min, max) #"great"
     @word_with_blanks = Array.new(@secret_word.length, "_") #[_, _, _, _, _]
   end
 
@@ -32,15 +26,20 @@ class HangmanWord
     false
   end
    
-  #private ##TODO MAKE PRIVATE AGAIN
-  #
-  #
-  #load word dictionary
+  private
+
   def choose_word(min, max)
-    #load word dictionary
-    #dict = File.open("google-10000-english.txt", "r")
-    #choose word between min max parameters
-    #File.foreach(dict){|word| print "GOT", word}
+    words = []
+
+    File.open("lib/google-10000-english.txt", "r") do |file|
+      File.foreach(file) do |word|
+         #print "GOT ", word
+         word = word.chomp
+         words.push(word) if (word.length >= min && word.length <= max)
+      end
+    end
+    
+    words.sample
   end
 
   def get_word
@@ -48,16 +47,15 @@ class HangmanWord
   end
 end
 
-#simple debug tests
-word = HangmanWord.new
-p word.place_letter("g")
-p word.place_letter("r")
-p word.place_letter("e")
-p word.place_letter("a")
-p word.place_letter("x")
-p word.complete?
-puts word.place_letter("t")
-# p word.contains?("x")
-puts word
-p word.complete?
-word.choose_word(5, 12)
+# #simple debug tests
+# word = HangmanWord.new
+# p word.place_letter("g")
+# p word.place_letter("r")
+# p word.place_letter("e")
+# p word.place_letter("a")
+# p word.place_letter("x")
+# p word.complete?
+# puts word.place_letter("t")
+# puts word
+# p word.complete?
+
