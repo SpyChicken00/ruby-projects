@@ -25,6 +25,10 @@ class HangmanWord
     return true unless @word_with_blanks.include?("_")
     false
   end
+
+  def answer
+    @secret_word
+  end
    
   private
 
