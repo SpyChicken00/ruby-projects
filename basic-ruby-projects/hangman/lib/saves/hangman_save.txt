@@ -1,0 +1,1 @@
+{"word":"{\"secret_word\":\"school\",\"word_with_blanks\":[\"_\",\"c\",\"_\",\"o\",\"o\",\"l\"]}","guesses":4,"guessed_letters":["a","c","e","o","l","r"],"guess_max":7,"word_min":3,"word_max":12}

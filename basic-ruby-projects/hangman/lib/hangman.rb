@@ -1,5 +1,5 @@
+require "json"
 require_relative "hangman_word"
-
 class Hangman
   def initialize(guesses = 5, word_min = 4, word_max = 8)
     @word_min = word_min
@@ -9,7 +9,7 @@ class Hangman
   end
 
   def start
-    load_save?
+    load_save
     show_current
     print "Lets Play Sharkman! "
     game_loop
@@ -27,7 +27,7 @@ class Hangman
   def game_loop
     until (@word.complete? || @guesses == 0)
       letter = get_letter
-      next if letter == "save"
+      next if letter == "save" || letter == nil
       next if @guessed_letters.include?(letter)
       @guessed_letters.push(letter)
 
@@ -41,15 +41,13 @@ class Hangman
       end
       show_current
     end
-
     @word.complete? ? win_game : lose_game
   end
 
   def get_letter
     puts "Please guess a letter:"
     input = gets.chomp.downcase
-    # save if input == "save"
-    # input[0]
+    exit if input == "quit"
     input == "save" ? save : input[0]
   end
 
@@ -83,24 +81,50 @@ class Hangman
     end
   end
 
-
-
   def save 
     #create a string with all relevant info for running game
     #save string to a file, overwrite current file
     puts "Saving Game..."
+    json = to_json()
+    File.open("./lib/saves/hangman_save.txt", "w") do |file|
+      file.write(json)
+    end
     return "save" #DONT DELETE THIS LINE
   end
+  
+  def to_json()
+    JSON.dump({
+      :word => @word.to_json,
+      :guesses => @guesses,
+      :guessed_letters => @guessed_letters,
+      :guess_max => @guess_max,
+      :word_min => @word_min,
+      :word_max => @word_max
+    })
+  end
 
-  def load_save?
-    #load save file and continue playing game
+  #load save file and continue playing game where left off
+  def load_save
     puts "Do you want to load the last saved game? Y / N"
     input = gets.chomp.upcase
     if input == "Y"
       puts "Loading previous game..."
-      #TODO figure out load game from file functionality
+      load_from_json
     end
     puts "Hint: type 'save' at any time to save the game!"
+  end
+
+  def load_from_json  
+    File.open("./lib/saves/hangman_save.txt", "r") do |file|
+      json_str = file.read()
+      data = JSON.load(json_str) #get values, update the @vars
+      @word = HangmanWord.from_json(data["word"])
+      @guesses = data["guesses"]
+      @guessed_letters = data["guessed_letters"]
+      @guess_max = data["guess_max"]
+      @word_min = data["word_min"]
+      @word_max = data["word_max"]
+    end
   end
   
 end
