@@ -9,6 +9,7 @@ class Hangman
   end
 
   def start
+    load_save?
     show_current
     print "Lets Play Sharkman! "
     game_loop
@@ -24,22 +25,16 @@ class Hangman
   end
 
   def game_loop
-    #get user letter guess, add to array of guessed letters gets
-    #if valid (not already guessed (guessed.include?(letter)) and the word contains the letter)
-      #place the letter and get the new word
-    #otherwise
-      #decrease wrong guess counter and print current word again
     until (@word.complete? || @guesses == 0)
-      #TODO add guessed letter tracker, continue/next loop if guess redundant letter
-      #
-      #sort array of letters and display already guessed letters 
-      puts "Please guess a letter:"
-      letter = gets.chomp[0].downcase
+      letter = get_letter
+      next if letter == "save"
       next if @guessed_letters.include?(letter)
       @guessed_letters.push(letter)
 
       if @word.contains?(letter)
-        puts "\n #{@word.place_letter(letter)}\n "
+        count = @word.num_of(letter)
+        @word.place_letter(letter)
+        puts "\n=======There's #{count} #{letter.upcase}#{"'s" if count > 1}!========\n"
       else
         @guesses -= 1
         puts "\n========No #{letter.upcase}, #{@guesses} guesses left========\n"
@@ -48,6 +43,14 @@ class Hangman
     end
 
     @word.complete? ? win_game : lose_game
+  end
+
+  def get_letter
+    puts "Please guess a letter:"
+    input = gets.chomp.downcase
+    # save if input == "save"
+    # input[0]
+    input == "save" ? save : input[0]
   end
 
   def win_game
@@ -78,6 +81,26 @@ class Hangman
       reset
       start
     end
+  end
+
+
+
+  def save 
+    #create a string with all relevant info for running game
+    #save string to a file, overwrite current file
+    puts "Saving Game..."
+    return "save" #DONT DELETE THIS LINE
+  end
+
+  def load_save?
+    #load save file and continue playing game
+    puts "Do you want to load the last saved game? Y / N"
+    input = gets.chomp.upcase
+    if input == "Y"
+      puts "Loading previous game..."
+      #TODO figure out load game from file functionality
+    end
+    puts "Hint: type 'save' at any time to save the game!"
   end
   
 end

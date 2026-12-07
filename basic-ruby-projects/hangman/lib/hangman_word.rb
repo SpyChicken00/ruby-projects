@@ -12,6 +12,10 @@ class HangmanWord
     @secret_word.include?(letter)
   end
 
+  def num_of(letter)
+    @secret_word.count(letter)
+  end
+
   def place_letter(letter)
     @secret_word.split("").each_with_index do |secret_letter, i| 
       if letter == secret_letter
